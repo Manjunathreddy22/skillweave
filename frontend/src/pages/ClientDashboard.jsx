@@ -412,14 +412,12 @@ export default function ClientDashboard() {
                     icon: FilePlus2,
                     title: 'Post a New Project',
                     desc: 'Publish scope, skills & budget',
-                    accent: 'from-blue-600/20 to-sky-500/5 border-blue-500/30',
                     onClick: () => setActiveTab('post'),
                   },
                   {
                     icon: UserCheck,
                     title: 'Review Applicants',
                     desc: `${stats.pendingApplicants} pending proposals ready`,
-                    accent: 'from-sky-500/15 to-blue-600/5 border-sky-500/25',
                     onClick: () => {
                       setApplicantProjectFilter('all');
                       setActiveTab('applicants');
@@ -429,25 +427,26 @@ export default function ClientDashboard() {
                     icon: FolderKanban,
                     title: 'Manage Posted Projects',
                     desc: `Edit, filter or update ${stats.totalProjects} listings`,
-                    accent: 'from-indigo-500/15 to-blue-600/5 border-indigo-500/25',
                     onClick: () => setActiveTab('projects'),
                   },
-                ].map(({ icon: Icon, title, desc, accent, onClick }) => (
+                ].map(({ icon: Icon, title, desc, onClick }) => (
                   <button
                     key={title}
                     type="button"
                     onClick={onClick}
-                    className={`rounded-2xl p-5 bg-gradient-to-br border text-left transition-all hover:-translate-y-0.5 hover:border-blue-400/60 flex items-center justify-between gap-3 ${accent}`}
+                    className="card-surface card-surface-hover rounded-2xl p-5 text-left flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#070e1d] border border-[#192847] flex items-center justify-center text-sky-400 shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-sky-500/15 border border-blue-200 dark:border-sky-400/25 flex items-center justify-center text-blue-600 dark:text-sky-400 shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-sm font-display font-bold text-white truncate">
+                        <div className="text-sm font-display font-bold text-slate-900 dark:text-slate-50 truncate">
                           {title}
                         </div>
-                        <div className="text-xs text-slate-400 truncate mt-0.5">{desc}</div>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          {desc}
+                        </div>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
@@ -463,31 +462,35 @@ export default function ClientDashboard() {
 
                 <div className="lg:col-span-5 xl:col-span-4 card-surface rounded-2xl p-5 sm:p-6 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-base font-display font-bold text-white flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-sky-400" />
+                    <h3 className="text-base font-display font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                      <Activity className="w-4 h-4 text-blue-600 dark:text-sky-400" />
                       Recent Activity
                     </h3>
-                    <span className="text-[11px] font-mono text-slate-500">Live</span>
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      Live
+                    </span>
                   </div>
 
                   <div className="space-y-3 flex-1 overflow-y-auto max-h-[260px] pr-1">
                     {activity.slice(0, 6).map((item) => (
                       <div
                         key={item.id}
-                        className="rounded-xl bg-[#070e1d] border border-[#192847] p-3.5 flex items-start gap-3"
+                        className="rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 flex items-start gap-3"
                       >
                         <span
                           className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
                             item.type === 'application'
-                              ? 'bg-sky-400'
+                              ? 'bg-sky-500'
                               : item.type === 'project'
-                              ? 'bg-blue-500'
-                              : 'bg-emerald-400'
+                              ? 'bg-blue-600'
+                              : 'bg-emerald-500'
                           }`}
                         />
                         <div className="min-w-0 space-y-1">
-                          <p className="text-xs text-slate-200 leading-relaxed">{item.text}</p>
-                          <span className="text-[11px] text-slate-500 inline-flex items-center gap-1">
+                          <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                            {item.text}
+                          </p>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             {formatRelativeTime(item.time)}
                           </span>
@@ -502,11 +505,11 @@ export default function ClientDashboard() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base sm:text-lg font-display font-bold text-white flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-sky-400" />
+                    <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-blue-600 dark:text-sky-400" />
                       Top Smart-Matched Applicants
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Highest skill overlap across your posted projects
                     </p>
                   </div>
@@ -524,7 +527,7 @@ export default function ClientDashboard() {
                 </div>
 
                 {topApplicants.length === 0 ? (
-                  <div className="card-surface rounded-2xl p-8 text-center text-sm text-slate-400">
+                  <div className="card-surface rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">
                     No applicants yet. Publish a project to start receiving matches.
                   </div>
                 ) : (
@@ -537,25 +540,27 @@ export default function ClientDashboard() {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-base font-display font-bold text-white">
+                              <span className="text-base font-display font-bold text-slate-900 dark:text-slate-50">
                                 {app.studentName}
                               </span>
                               <Badge className={getStatusStyle(app.status)}>{app.status}</Badge>
                             </div>
-                            <p className="text-xs text-slate-400 mt-0.5 truncate">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                               {app.university}
                             </p>
-                            <p className="text-xs text-sky-300 mt-1.5 line-clamp-1">
+                            <p className="text-xs text-blue-600 dark:text-sky-300 mt-1.5 line-clamp-1 font-medium">
                               {proj?.title}
                             </p>
                           </div>
                           <MatchRing percentage={match.percentage} size={50} strokeWidth={4.5} />
                         </div>
 
-                        <div className="flex items-center justify-between pt-3 border-t border-[#192847]">
+                        <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-700">
                           <div>
-                            <div className="text-[11px] text-slate-500">Proposed Bid</div>
-                            <div className="text-sm font-mono font-bold text-white">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                              Proposed Bid
+                            </div>
+                            <div className="text-sm font-mono font-bold text-slate-900 dark:text-slate-50">
                               {formatCurrency(app.proposedBudget)}
                             </div>
                           </div>
@@ -579,18 +584,20 @@ export default function ClientDashboard() {
           {activeTab === 'post' && (
             <div className="max-w-4xl animate-fade-in">
               <div className="card-surface rounded-2xl p-6 sm:p-8 space-y-6">
-                <div className="pb-4 border-b border-[#192847]">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 mb-1">
+                <div className="pb-4 border-b border-slate-200 dark:border-slate-700">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-sky-300 mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     Smart Match Ready
                   </div>
-                  <h2 className="text-xl font-display font-bold text-white">
+                  <h2 className="text-xl font-display font-bold text-slate-900 dark:text-slate-50">
                     Project Details
                   </h2>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     Your project will publish immediately under{' '}
-                    <strong className="text-slate-200">{profile.companyName}</strong> and appear
-                    in the Student Dashboard.
+                    <strong className="text-slate-900 dark:text-slate-200">
+                      {profile.companyName}
+                    </strong>{' '}
+                    and appear in the Student Dashboard.
                   </p>
                 </div>
 

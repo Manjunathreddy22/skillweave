@@ -321,13 +321,13 @@ export default function StudentDashboard() {
 
                 <div className="lg:col-span-5 xl:col-span-4 card-surface rounded-2xl p-5 sm:p-6 flex flex-col">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-base font-display font-bold text-white">
+                    <h3 className="text-base font-display font-bold text-slate-900 dark:text-slate-50">
                       Recent Applications
                     </h3>
                     <button
                       type="button"
                       onClick={() => setActiveTab('applications')}
-                      className="text-xs font-medium text-sky-400 hover:text-sky-300"
+                      className="text-xs font-medium text-blue-600 dark:text-sky-400 hover:underline"
                     >
                       View all →
                     </button>
@@ -337,17 +337,17 @@ export default function StudentDashboard() {
                     {applications.slice(0, 4).map((app) => (
                       <div
                         key={app.id}
-                        className="rounded-xl bg-[#070e1d] border border-[#192847] p-3.5 space-y-1.5"
+                        className="rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1.5"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <div className="text-sm font-semibold text-white line-clamp-1">
+                          <div className="text-sm font-semibold text-slate-900 dark:text-slate-50 line-clamp-1">
                             {app.projectTitle}
                           </div>
                           <Badge className={getStatusStyle(app.status)}>{app.status}</Badge>
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                           <span>{app.clientName}</span>
-                          <span className="font-mono text-slate-300">
+                          <span className="font-mono text-slate-700 dark:text-slate-300">
                             {formatCurrency(app.proposedBudget)}
                           </span>
                         </div>
@@ -361,17 +361,17 @@ export default function StudentDashboard() {
               <div className="card-surface rounded-2xl p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <div>
-                    <h3 className="text-base font-display font-bold text-white">
+                    <h3 className="text-base font-display font-bold text-slate-900 dark:text-slate-50">
                       Active Project Milestones
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Upcoming deliverables across your current engagements
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setActiveTab('milestones')}
-                    className="text-xs font-medium text-sky-400 hover:text-sky-300"
+                    className="text-xs font-medium text-blue-600 dark:text-sky-400 hover:underline"
                   >
                     Manage milestones →
                   </button>
@@ -384,12 +384,14 @@ export default function StudentDashboard() {
                     return (
                       <div
                         key={proj.id}
-                        className="rounded-xl bg-[#070e1d] border border-[#192847] p-4 space-y-3"
+                        className="rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <div className="text-sm font-semibold text-white">{proj.title}</div>
-                            <div className="text-xs text-slate-400 mt-0.5 flex items-center gap-2">
+                            <div className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                              {proj.title}
+                            </div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2">
                               <span>{proj.clientName}</span>
                               <span>•</span>
                               <span className="inline-flex items-center gap-1">
@@ -398,20 +400,22 @@ export default function StudentDashboard() {
                               </span>
                             </div>
                           </div>
-                          <span className="font-mono text-sm font-bold text-sky-400">{pct}%</span>
+                          <span className="font-mono text-sm font-bold text-blue-600 dark:text-sky-400">
+                            {pct}%
+                          </span>
                         </div>
-                        <div className="h-2 rounded-full bg-[#15223d] overflow-hidden">
+                        <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-300"
+                            className="h-full rounded-full bg-blue-600 dark:bg-sky-400 transition-all duration-300"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                           <span className="inline-flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                             {done} / {proj.milestones.length} milestones complete
                           </span>
-                          <span className="font-mono text-slate-300">
+                          <span className="font-mono text-slate-700 dark:text-slate-300">
                             {formatCurrency(proj.budget)}
                           </span>
                         </div>
@@ -425,11 +429,11 @@ export default function StudentDashboard() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base sm:text-lg font-display font-bold text-white flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-sky-400" />
+                    <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-blue-600 dark:text-sky-400" />
                       Top Smart Matches for You
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Based on your {profile.skills.length} listed skills
                     </p>
                   </div>
@@ -467,14 +471,14 @@ export default function StudentDashboard() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search by title, client, or skill (e.g., Spring Boot)"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#070e1d] border border-[#1e2e4f] focus:border-blue-500 focus:outline-none text-sm text-white placeholder:text-slate-500"
+                      className="input-surface w-full pl-10 pr-4 py-2.5 rounded-xl text-sm"
                     />
                   </div>
                   <div className="md:col-span-3">
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1d] border border-[#1e2e4f] focus:border-blue-500 focus:outline-none text-sm text-white"
+                      className="input-surface w-full px-3.5 py-2.5 rounded-xl text-sm"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -487,7 +491,7 @@ export default function StudentDashboard() {
                     <select
                       value={minMatch}
                       onChange={(e) => setMinMatch(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1d] border border-[#1e2e4f] focus:border-blue-500 focus:outline-none text-sm text-white"
+                      className="input-surface w-full px-3.5 py-2.5 rounded-xl text-sm"
                     >
                       <option value={0}>Any Match %</option>
                       <option value={40}>40%+ Match</option>
@@ -499,7 +503,7 @@ export default function StudentDashboard() {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#070e1d] border border-[#1e2e4f] focus:border-blue-500 focus:outline-none text-sm text-white"
+                      className="input-surface w-full px-3.5 py-2.5 rounded-xl text-sm"
                     >
                       <option value="match">Sort: Best Match</option>
                       <option value="budget">Sort: Highest Budget</option>
@@ -508,11 +512,14 @@ export default function StudentDashboard() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
-                    Showing <strong className="text-white">{filteredBrowseProjects.length}</strong> of{' '}
-                    {projects.length} open projects
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-blue-600 dark:text-sky-400" />
+                    Showing{' '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {filteredBrowseProjects.length}
+                    </strong>{' '}
+                    of {projects.length} open projects
                   </span>
                   <div className="flex items-center gap-2">
                     <MatchRing percentage={avgMatchScore} size={28} strokeWidth={3} />
